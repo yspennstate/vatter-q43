@@ -1,0 +1,339 @@
+{
+  "labels": {
+    "def:B": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "def:Delta": [
+      "2",
+      "4",
+      "section*.10"
+    ],
+    "def:EJ": [
+      "4",
+      "8",
+      "section*.20"
+    ],
+    "def:F": [
+      "4",
+      "8",
+      "section*.22"
+    ],
+    "def:G": [
+      "4",
+      "9",
+      "section*.25"
+    ],
+    "def:L": [
+      "4",
+      "9",
+      "section*.24"
+    ],
+    "def:M": [
+      "3",
+      "6",
+      "section*.14"
+    ],
+    "def:N": [
+      "6",
+      "12",
+      "section*.31"
+    ],
+    "def:PV": [
+      "2",
+      "4",
+      "section*.9"
+    ],
+    "def:S": [
+      "2",
+      "5",
+      "section*.12"
+    ],
+    "def:U": [
+      "4",
+      "9",
+      "section*.26"
+    ],
+    "def:XR": [
+      "6",
+      "11",
+      "section*.29"
+    ],
+    "def:ZY": [
+      "4",
+      "7",
+      "section*.19"
+    ],
+    "def:an": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "def:beta": [
+      "3",
+      "7",
+      "section*.16"
+    ],
+    "def:class": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "def:cn": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "def:degree": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "def:e": [
+      "5",
+      "11",
+      "section*.28"
+    ],
+    "def:eo": [
+      "7",
+      "12",
+      "section*.33"
+    ],
+    "def:ex": [
+      "5",
+      "10",
+      "section*.27"
+    ],
+    "def:incdec": [
+      "4",
+      "7",
+      "section*.18"
+    ],
+    "def:inflation": [
+      "2",
+      "3",
+      "section*.8"
+    ],
+    "def:mu": [
+      "4",
+      "9",
+      "section*.23"
+    ],
+    "def:rho": [
+      "6",
+      "12",
+      "section*.30"
+    ],
+    "def:rt": [
+      "4",
+      "8",
+      "section*.21"
+    ],
+    "def:series": [
+      "1",
+      "2",
+      "section*.5"
+    ],
+    "def:std": [
+      "1",
+      "2",
+      "section*.7"
+    ],
+    "def:sums": [
+      "4",
+      "7",
+      "section*.17"
+    ],
+    "def:u": [
+      "2",
+      "4",
+      "section*.11"
+    ],
+    "def:vars": [
+      "3",
+      "6",
+      "section*.13"
+    ],
+    "def:zeta": [
+      "3",
+      "7",
+      "section*.15"
+    ],
+    "lem:boxes": [
+      "2.1",
+      "3",
+      "theorem.2.1"
+    ],
+    "lem:cone": [
+      "3.2",
+      "6",
+      "theorem.3.2"
+    ],
+    "lem:full": [
+      "4.1",
+      "8",
+      "theorem.4.1"
+    ],
+    "lem:rays": [
+      "3.1",
+      "6",
+      "theorem.3.1"
+    ],
+    "sec:blocks": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:example": [
+      "5",
+      "10",
+      "section.5"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:open": [
+      "7",
+      "12",
+      "section.7"
+    ],
+    "sec:range": [
+      "6",
+      "11",
+      "section.6"
+    ],
+    "sec:sharp": [
+      "4",
+      "7",
+      "section.4"
+    ],
+    "sec:upper": [
+      "3",
+      "6",
+      "section.3"
+    ]
+  },
+  "pdf": "a161315862813904b4c3a12a71fba2437b4eb63ea531d2e96572f5e8fd357c77",
+  "review": {
+    "items": {
+      "70:G_0": {
+        "reason": "The first of the listed series with hit decreasing blocks.",
+        "row": 34
+      },
+      "70:G_r": {
+        "reason": "The last of the listed series with hit decreasing blocks.",
+        "row": 34
+      },
+      "70:X_q": {
+        "reason": "The listed class built from the parameter, taken at q.",
+        "row": 38
+      },
+      "70:Y_k": {
+        "reason": "The listed family of direct sums, taken with k summands.",
+        "row": 27
+      },
+      "70:Z_d": {
+        "reason": "The listed family of skew sums, taken with d summands.",
+        "row": 27
+      },
+      "70:Z_{t-1}": {
+        "reason": "The listed family of skew sums, with one summand fewer.",
+        "row": 27
+      },
+      "70:\\alpha_1": {
+        "reason": "A summand permutation in a sum, listed among the summands.",
+        "row": 24
+      },
+      "70:\\alpha_t": {
+        "reason": "A summand permutation in a sum, listed among the summands.",
+        "row": 24
+      },
+      "70:\\beta_1": {
+        "reason": "A summand permutation in a sum, listed among the summands.",
+        "row": 24
+      },
+      "70:\\beta_r": {
+        "reason": "A summand permutation in a sum, listed among the summands.",
+        "row": 24
+      },
+      "70:\\dec_{\\leqq-p}": {
+        "reason": "The listed bounded class, with the bound q minus p.",
+        "row": 38
+      },
+      "70:g_1": {
+        "reason": "The first generator of the simplicial cone, listed with its family.",
+        "row": 21
+      },
+      "70:g_r": {
+        "reason": "The last generator of the simplicial cone, listed with its family.",
+        "row": 21
+      },
+      "70:j^{d-2}": {
+        "reason": "A power of the position index, inside an error term.",
+        "row": 10
+      },
+      "70:l_j": {
+        "reason": "Length of a block, the same symbol as the listed lengths.",
+        "row": 9
+      },
+      "70:n^d": {
+        "reason": "A power of the length, used inside a count.",
+        "row": 2
+      },
+      "70:n^{d-1}": {
+        "reason": "A power of the length, used inside an error term.",
+        "row": 2
+      },
+      "70:target-row-10@def:inflation": {
+        "reason": "Block indices and positions used from the definition of inflations.",
+        "row": 10
+      },
+      "70:target-row-11@lem:boxes": {
+        "reason": "Both symbols are introduced in the proof of this lemma.",
+        "row": 11
+      },
+      "70:target-row-18@lem:rays": {
+        "reason": "Standard notation, first used in the statement of this lemma.",
+        "row": 18
+      },
+      "70:target-row-21@lem:cone": {
+        "reason": "These symbols are introduced in the proof of this lemma.",
+        "row": 21
+      },
+      "70:target-row-24@def:sums": {
+        "reason": "The member symbols are used in the arguments following sums.",
+        "row": 24
+      },
+      "70:target-row-3@def:B": {
+        "reason": "The bound is named in the sentence carrying this anchor.",
+        "row": 3
+      },
+      "70:target-row-8@def:std": {
+        "reason": "Standard notation, introduced by convention near the main theorem.",
+        "row": 8
+      },
+      "70:z^2": {
+        "reason": "A power of the variable of the generating functions.",
+        "row": 6
+      },
+      "70:z^3": {
+        "reason": "A power of the variable of the generating functions.",
+        "row": 6
+      },
+      "70:z^n": {
+        "reason": "A power of the variable of the generating functions.",
+        "row": 6
+      },
+      "70:z^{s+1}": {
+        "reason": "A power of the variable, exponent given by the index.",
+        "row": 6
+      }
+    },
+    "source": "2d4e8bf157f404e244a84fb2254b1a5a146246937c6baf53466d1d05c3b3d596"
+  },
+  "source": "2d4e8bf157f404e244a84fb2254b1a5a146246937c6baf53466d1d05c3b3d596",
+  "version": "1.0"
+}

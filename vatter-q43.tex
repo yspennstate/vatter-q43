@@ -1,0 +1,928 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,longtable,booktabs,graphicx}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage[hidelinks,pdflinkmargin=0pt]{hyperref}
+\hypersetup{pdftitle={Pole orders and periods of fixed-point counts in polynomial permutation classes},pdfauthor={Yitzchak Shmalo}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\inc}{\mathcal I}
+\newcommand{\dec}{\mathcal D}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dsm}{\mathbin{\oplus}}
+\newcommand{\ssm}{\mathbin{\ominus}}
+\title[Fixed-point counts in polynomial classes]{Pole orders and periods of fixed-point counts in polynomial permutation classes}
+
+\author{Yitzchak Shmalo}
+\subjclass[2020]{Primary 05A05; Secondary 05A15, 05A16}
+\keywords{permutation class, fixed point, derangement, generating function, quasi-polynomial}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\pagestyle{plain}
+\begin{document}
+\begin{abstract}
+A permutation class is polynomial if the number of its members of
+length \(n\) is eventually a polynomial in \(n\). Let \(d\) be its
+degree, fix \(J\geq0\), and count the members with exactly \(J\) fixed
+points. We prove that the generating function of these numbers is
+rational, with poles at roots of unity, of order at most \(d+1\) at
+\(\pm1\) and at most \(\max(0,d+2-m)\) at a primitive \(m\)th root of
+unity for \(m\geq3\). All these bounds are attained. Consequently the
+least common multiple of the eventual periods, over all classes of
+degree \(d\), is \(\lcm(1,2,\dots,\max(2,d+1))\). We also show that for
+each \(d\geq1\) the limits of derangement proportions in classes of
+degree \(d\) are exactly the rational numbers in \([0,1]\).
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\phantomsection\label{def:class}A \emph{permutation class} \(\cl\) is a set of finite
+permutations that is closed under deleting entries and replacing the
+remaining values by their ranks. \phantomsection\label{def:cn}We write \(\cl_n\) for
+the set of its members of length \(n\) and put \(c_n=|\cl_n|\). A
+\emph{derangement} is a permutation with no fixed point. In Question
+4.3 of \cite{Vatter}, Vatter asks for which infinite classes the
+proportion of derangements in \(\cl_n\) converges as \(n\to\infty\).
+It need not converge. In the class of decreasing permutations it is
+alternately \(1\) and \(0\).
+
+The class \(\cl\) is \emph{polynomial} if \(c_n\) agrees with a
+polynomial for all large \(n\). Kaiser and Klazar \cite{KK} showed that
+every class whose counts are not of this form has at least Fibonacci
+many members of each length, and Homberger and Vatter
+\cite{HV} gave a finite description of polynomial classes by inflations
+of permutations with monotone blocks, from which their enumeration can
+be computed.
+
+For polynomial classes the question of convergence has been answered. A
+note of 1 December 2026 by vv12x \cite{vv} proves that the number of
+derangements of length \(n\) is eventually a quasi-polynomial, with
+period dividing \(\lcm(1,\dots,\max(B,2))\), where \(B\) bounds the
+\phantomsection\label{def:B}number of maximal monotone blocks in a member. It shows that the
+derangement proportions along even and odd lengths converge to rational
+limits, determines all pairs of limits that occur, and gives, for every
+\(p\geq2\), a class of degree \(2p-2\) whose derangement generating
+function has a pole at every primitive \(p\)th root of unity. Schubr
+\cite[Theorem 1.4]{Schubr} gave an independent proof of the parity
+limits, credited the note for them, and determined the limits of
+bounded classes. According to the introduction of \cite{Schubr}, He
+\cite{He} had used the block description to obtain a common denominator
+for the series that count derangements and desarrangements in such a
+class. The record of \cite{He} is no longer available, and we have not
+been able to compare that denominator with the bounds below.
+
+We determine which periods occur in each degree. Neither \cite{vv} nor
+\cite{Schubr} bounds the orders of the poles in terms of the degree.
+
+\phantomsection\label{def:an}Fix an integer \(J\geq0\). Let \(a_n\) be the number of
+members of \(\cl_n\) with exactly \(J\) fixed points, so that \(J=0\)
+counts derangements. \phantomsection\label{def:series}Put
+\[
+ A(z)=\sum_{n\geq0}a_nz^n,\qquad C(z)=\sum_{n\geq0}c_nz^n .
+\]
+\phantomsection\label{def:degree}If \(\cl\) is polynomial and infinite, let \(d\) be
+the degree of the polynomial and \(k=d+1\).
+
+\phantomsection\label{def:std}\begin{theorem}\label{thm:main}
+Let \(\cl\) be an infinite polynomial class of degree \(d\), let
+\(k=d+1\), and let \(J\geq0\).
+\begin{enumerate}
+\item[(a)] \(A\) is a rational function over \(\mathbb Q\) whose finite
+poles are roots of unity. The poles at \(1\) and \(-1\) have order at
+most \(k\). At a primitive \(m\)th root of unity with \(m\geq3\) the
+order is at most \(\max(0,k-m+1)\).
+\item[(b)] These bounds are attained. For all \(d\geq0\), \(J\geq0\)
+and \(1\leq m\leq\max(2,d+1)\) there is a class of degree \(d\) for
+which the order at every primitive \(m\)th root of unity equals the
+bound in \textup{(a)}.
+\end{enumerate}
+\end{theorem}
+
+Thus the degree of the class limits how fast each periodic part of
+\(a_n\) can grow, and each of these limits is reached. The symbols are
+listed in the
+\hyperref[sec:notation]{table of notation} at the end of the paper.
+
+\begin{corollary}\label{cor:period}
+Let \(d\geq0\) and \(J\geq0\). The least common multiple of the minimal
+eventual quasi-periods of the sequences \((a_n)\), over all polynomial
+classes of degree \(d\), is \(\lcm(1,2,\dots,\max(2,d+1))\).
+\end{corollary}
+
+Thus a period divisible by \(p\geq3\) already occurs in degree \(p-1\)
+and in no smaller degree. That every derangement period divides the
+number in Corollary~\ref{cor:period} can also be read from the
+construction in \cite{vv}, which attaches free variables only to blocks
+of unbounded length. The bounds on the orders of the poles and the
+examples that attain them are what Theorem~\ref{thm:main} adds. In
+degree \(2\) a single class already has the largest period, as
+Section~\ref{sec:example} shows.
+
+\begin{theorem}\label{thm:range}
+Let \(d\geq1\). The limits of the proportion of derangements, taken
+over all polynomial classes of degree \(d\) in which the limit exists,
+are exactly the rational numbers in \([0,1]\).
+\end{theorem}
+
+Without the restriction on the degree the set of limits was found in
+\cite{vv,Schubr}. For bounded classes (\(d=0\)) it is
+\(\mathbb Q\cap[0,1)\) \cite[Theorem 1.4]{Schubr}. Wenlin Zhang and
+Haobo Ma found bounded classes with limit \(p/(p+1)\) for every \(p\),
+as reported in the updates to \cite{Vatter}. The classes of
+\cite{Schubr} are the starting point for Section~\ref{sec:range}, which
+treats every positive degree. The constructions of pairs of limits in
+\cite{vv} are stated for degrees at least five.
+
+Section~\ref{sec:blocks} sets up the block description and the
+condition for a block to contain a fixed point.
+Section~\ref{sec:upper} proves the upper bounds. The point is that the
+blocks carrying fixed points lie on an increasing sequence, which makes
+the linear conditions on the block lengths totally unimodular.
+Section~\ref{sec:sharp} shows that the bounds are attained and deduces
+the periods. Section~\ref{sec:example} works out one class, and
+Section~\ref{sec:range} treats the limits.
+
+\section{Blocks and fixed points}\label{sec:blocks}
+
+\phantomsection\label{def:inflation}An \emph{inflation} of a permutation \(\sigma\)
+of \(\{1,\dots,g\}\) replaces the \(i\)th entry of \(\sigma\) by a
+block of \(l_i\) entries in consecutive positions with consecutive
+values, keeping the relative order of the blocks given by \(\sigma\).
+All blocks considered here are increasing or decreasing.
+
+\begin{lemma}\label{lem:boxes}
+Let \(\cl\) be an infinite polynomial class of degree \(d\). There are
+finitely many \emph{pieces}, each consisting of a permutation
+\(\sigma\), a direction for each block, and for each block either a
+fixed length or a lower bound, such that the nonempty members of
+\(\cl\) are obtained exactly once by choosing a piece and then every
+block length that is not fixed (we call it free) as an arbitrary
+integer at least its lower bound. The largest number of free lengths in
+a piece is \(k=d+1\).
+\end{lemma}
+
+\begin{proof}
+Cut a permutation \(\pi\) between positions \(i\) and \(i+1\) whenever
+\(|\pi(i+1)-\pi(i)|\neq1\). Each resulting segment is increasing or
+decreasing and has consecutive values, since two successive steps of
+size one in opposite directions would repeat a value. These are the
+maximal monotone blocks of \(\pi\), and they are determined by \(\pi\).
+By the structure theorem for polynomial classes
+\cite[Theorem 1.3]{HV}, every member of \(\cl\) is an inflation of one
+of finitely many permutations by monotone blocks, so the number of
+maximal blocks is bounded. Record for each maximal block whether it is a single
+point, increasing, or decreasing, and record the permutation \(\sigma\)
+formed by the blocks. There are finitely many such records.
+
+Fix a record. A single point has length one and every other block has
+length at least two. Whether two adjacent blocks would merge depends
+only on the record: their values must be adjacent in \(\sigma\), and
+the entries that meet must differ by one, which is determined by the
+two directions. Hence every choice of lengths of the stated kind gives
+a permutation whose maximal blocks are the given ones. Deleting entries
+from a block that keeps at least two entries stays within the record,
+so the length vectors that give members of \(\cl\) form a set closed
+under decreasing any coordinate down to its minimum. By Dickson's lemma
+its complement has finitely many minimal elements. For each coordinate
+let \(T\) be the largest value of that coordinate among them, or its
+minimum if there are none. Membership
+does not change when a coordinate larger than \(T\) is replaced by
+\(T\). Listing separately each value below \(T\) and collecting all
+values from \(T\) on splits the set into finitely many pieces of the
+stated form.
+
+A piece with \(f\) free lengths has generating function
+\(z^e/(1-z)^f\) for some integer \(e\), so its number of members of
+length \(n\) is a polynomial in \(n\) of degree \(f-1\) with positive
+leading coefficient when \(f\geq1\). The pieces do not overlap, so the
+largest \(f\) is \(d+1\).
+\end{proof}
+
+The theorem just cited also says that a class is polynomial when it is
+the set of all inflations of finitely many permutations by monotone
+blocks, each block being either a single point or empty, or of
+prescribed direction and any length. Every class constructed below is of
+this form.
+
+Fix a piece. \phantomsection\label{def:PV}Let \(P_i\) be the total length of the
+blocks to the left of block \(i\), let \(V_i\) be the total length of
+the blocks whose values are smaller than those of block \(i\), and put
+\phantomsection\label{def:Delta}
+\begin{equation}\label{eq:Delta}
+ \Delta_i=V_i-P_i
+ =\sum_{\substack{j>i\\ \sigma(j)<\sigma(i)}}l_j
+  -\sum_{\substack{j<i\\ \sigma(j)>\sigma(i)}}l_j .
+\end{equation}
+In an increasing block or a single point, the entry at position
+\(P_i+s\) has value \(V_i+s\). Hence all \(l_i\) entries are fixed
+points if \(\Delta_i=0\), and none is otherwise. In a decreasing block
+the entry at position \(P_i+s\) has value \(V_i+l_i+1-s\), so a fixed
+point means \(2s=l_i+1+\Delta_i\) with \(1\leq s\leq l_i\). There is
+thus exactly one fixed point if
+\phantomsection\label{def:u}
+\begin{equation}\label{eq:hit}
+ l_i=1+|\Delta_i|+2u_i\quad\text{for an integer }u_i\geq0,
+\end{equation}
+and none otherwise. Note that \(\Delta_i\) does not involve \(l_i\).
+We say that block \(i\) is \emph{hit} if it contains a fixed point.
+Figure~\ref{fig:hit} shows the two cases.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.36cm,y=0.36cm]
+\begin{scope}
+\draw (0,0) rectangle (10,10);
+\draw[dashed] (0,0) -- (10,10);
+\draw (3,3) rectangle (7,7);
+\foreach \i/\v in {4/4,5/5,6/6,7/7} \fill (\i-0.5,\v-0.5) circle (0.17);
+\node at (5,-1) {increasing, \(\Delta_i=0\)};
+\end{scope}
+\begin{scope}[xshift=4.6cm]
+\draw (0,0) rectangle (10,10);
+\draw[dashed] (0,0) -- (10,10);
+\draw (1,3) rectangle (6,8);
+\foreach \i/\v in {2/8,3/7,4/6,5/5,6/4} \fill (\i-0.5,\v-0.5) circle (0.17);
+\draw (4.5,4.5) circle (0.36);
+\node at (5,-1) {decreasing, \(\Delta_i=2\)};
+\end{scope}
+\end{tikzpicture}
+\caption{A block lies on the diagonal, or crosses it. An increasing
+block has all its entries fixed exactly when \(\Delta_i=0\). A
+decreasing block meets the diagonal in at most one entry, and does so
+when its length exceeds \(|\Delta_i|\) and has the right parity (here
+\(\Delta_i=2\), \(l_i=5\), and the fixed entry is circled).}
+\label{fig:hit}
+\end{figure}
+
+\phantomsection\label{def:S}A fixed point that
+lies to the left of another also lies below it, so
+the set of hit blocks is an increasing subsequence of \(\sigma\). Let
+\(F\) be such a set. To have exactly \(J\) fixed points with hit set
+\(F\), the lengths \(\lambda_i\) of the increasing blocks and points
+in \(F\), together with one for each decreasing block in \(F\), must
+add to \(J\). There are finitely many choices of \(F\) and of these
+\(\lambda_i\). By inclusion and exclusion, the number of fillings of
+the piece with hit set exactly \(F\) and the prescribed \(\lambda_i\)
+is
+\begin{equation}\label{eq:incexc}
+ \sum_{S\supseteq F}(-1)^{|S\setminus F|}N(S),
+\end{equation}
+where \(S\) runs over increasing subsequences of \(\sigma\) and
+\(N(S)\) counts the fillings in which every block of \(S\) is hit and
+the prescribed lengths hold. It is therefore enough to study the series
+\(\sum z^{l_1+\dots+l_g}\) over the fillings counted by \(N(S)\), for a
+fixed increasing subsequence \(S\). Prescribing lengths only turns free
+lengths into fixed ones, so the number of free lengths is still at most
+\(k\).
+
+\begin{lemma}\label{lem:interval}
+Let the blocks of \(S\) be listed by position and let \(j\notin S\).
+The coefficient of \(l_j\) in \(\Delta_i\), for \(i\in S\), vanishes
+outside one set of consecutive blocks of \(S\), on which it is
+constantly \(1\) or constantly \(-1\). The lengths \(l_j\) with
+\(j\in S\) do not occur in any \(\Delta_i\) with \(i\in S\).
+\end{lemma}
+
+\begin{proof}
+The second claim holds because \(\Delta_i\) involves only blocks that
+form an inversion with block \(i\). For the first, the blocks \(i\in S\)
+to the left of \(j\) form an initial segment of \(S\), and so do those
+with \(\sigma(i)<\sigma(j)\). By \eqref{eq:Delta} the coefficient of
+\(l_j\) is the indicator of the first segment minus the indicator of
+the second. Two initial segments are nested, so this difference is a
+signed indicator of an interval. Figure~\ref{fig:interval} shows one
+such column.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.55cm,y=0.55cm]
+\draw (0.3,0.3) rectangle (7.7,7.7);
+\foreach \x/\y in {1/1,2/2} \draw (\x-0.3,\y-0.3) rectangle (\x+0.3,\y+0.3);
+\foreach \x/\y in {3/4,4/5,5/6}
+  \draw[fill=blue!25] (\x-0.3,\y-0.3) rectangle (\x+0.3,\y+0.3);
+\draw (6.7,6.7) rectangle (7.3,7.3);
+\draw[thick] (5.7,2.7) rectangle (6.3,3.3);
+\node at (6,3) {\(j\)};
+\draw[dotted] (6,0.3) -- (6,2.7);
+\draw[dotted] (0.3,3) -- (5.7,3);
+\end{tikzpicture}
+\caption{The blocks of \(S\) climb from left to right. Those forming an
+inversion with a further block \(j\) are the shaded ones, and they are
+consecutive. Here they come before \(j\) and lie above it, so \(l_j\)
+has coefficient \(1\) in their \(\Delta_i\) and \(0\) in the others.}
+\label{fig:interval}
+\end{figure}
+
+\section{The upper bounds}\label{sec:upper}
+
+\phantomsection\label{def:vars}Split the fillings counted by \(N(S)\) into cases as follows. A free
+increasing block \(i\in S\) keeps its length \(w_i=l_i\) as a variable,
+and every increasing block or point of \(S\) imposes \(\Delta_i=0\).
+For a decreasing block of \(S\) with fixed length, \eqref{eq:hit}
+allows finitely many values of \(\Delta_i\), and we take them one at a
+time. For a free decreasing block of \(S\) we treat
+\(\Delta_i\geq0\) and \(\Delta_i\leq-1\) separately, set
+\(v_i=|\Delta_i|\), and write \(l_i=1+v_i+2u_i\). Finally \(x_j=l_j\)
+for the free blocks \(j\notin S\). In each case the fillings correspond
+one to one to the integer points \((x,v,u,w)\) with nonnegative
+coordinates that satisfy linear equations and lower bounds, and the
+total length is, up to a constant,
+\[
+ \sum x_j+\sum v_i+2\sum u_i+\sum w_i .
+\]
+\phantomsection\label{def:M}The equations involve only \(y=(x,v)\) and have the form
+\(My=\text{constant}\). The lower bounds impose nothing on directions
+that go to infinity, so the recession cone of the polyhedron is the
+product of
+\begin{equation}\label{eq:cone}
+ K=\{y\geq0:\ My=0\}
+\end{equation}
+and the orthant of the variables \(u\) and \(w\). The rows of \(M\) are
+indexed by \(S\). By Lemma~\ref{lem:interval} the column of \(x_j\) is
+a signed indicator of consecutive rows, and the column of \(v_i\) is a
+signed unit vector. Also, \(M\) has at most \(f\leq k\) columns, where
+\(f\) is the number of free lengths.
+
+\begin{lemma}\label{lem:rays}
+The primitive integer vectors on the extreme rays of \(K\) have all
+coordinates equal to \(0\) or \(1\). If such a vector has \(q\)
+coordinates equal to \(1\), then \(\operatorname{rank}M\geq q-1\).
+\end{lemma}
+
+\begin{proof}
+Every column of \(M\) is, up to sign, the indicator of an interval of
+rows, and this remains true for submatrices. Such a matrix is totally
+unimodular. To see this, subtract from each row of a square submatrix
+the original row above it. This keeps the determinant and leaves in
+each column at most one \(1\) and at most one \(-1\). A square matrix
+of this kind has determinant \(0\) or \(\pm1\): expand along a column
+with at most one nonzero entry, and if there is no such column the
+rows add to zero. On the
+support of an extreme ray the kernel of the restricted matrix is one
+dimensional. Hence, if the support has \(q\) elements, the restricted
+matrix has rank \(q-1\). Choose \(q-1\) independent rows. Their signed
+maximal minors span the kernel and lie in \(\{0,\pm1\}\), so on the
+support all coordinates of the primitive vector are \(1\).
+\end{proof}
+
+We also need the shape of the generating function of the lattice points
+of a polyhedron.
+
+\begin{lemma}\label{lem:cone}
+Let \(Q\) be a rational polyhedron in the nonnegative orthant and
+\(h\) a linear function with positive integer coefficients. Then
+\(\sum_{y\in Q\cap\mathbb Z^N}z^{h(y)}\) is a finite sum of fractions
+\(p(z)/\prod_{g\in G}(1-z^{h(g)})\) with polynomials \(p\), where each
+\(G\) is a linearly independent set of primitive integer vectors on
+extreme rays of the recession cone of \(Q\).
+\end{lemma}
+
+\begin{proof}
+Homogenize \(Q\) with one more coordinate \(\tau\geq0\). The cone so
+obtained is pointed, and its face \(\tau=0\) is the recession cone.
+Triangulate it without new rays. The cone is then the disjoint union of
+the relative interiors of the simplicial cones of the triangulation.
+If \(g_1,\dots,g_r\) are the primitive generators of one of them, each
+lattice point of its relative interior is uniquely
+\(p+n_1g_1+\dots+n_rg_r\) with integers \(n_i\geq0\) and \(p\) a lattice
+point of the form \(\sum\theta_ig_i\), \(0<\theta_i\leq1\). On the slice
+\(\tau=1\) only finitely many choices of \(p\) and of the \(n_i\) with
+\(\tau(g_i)>0\) occur. The remaining \(g_i\) have \(\tau=0\), and each
+contributes a factor \((1-z^{h(g_i)})^{-1}\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+By \eqref{eq:incexc} and the case splitting, \(A\) differs by a
+constant from a finite signed sum of series as in
+Lemma~\ref{lem:cone}, each multiplied by a power of \(z\). This gives rationality, and the poles are roots
+\phantomsection\label{def:zeta}of unity. Let \(\zeta\) be a primitive \(m\)th root of unity. The order
+of the pole of one fraction at \(\zeta\) is at most the number of
+\(g\in G\) whose weight \(h(g)\) is divisible by \(m\).
+
+Let \(m\geq3\). The coordinate rays of the variables \(u\) and \(w\)
+have weights \(2\) and \(1\), so only rays of \(K\) contribute. By
+Lemma~\ref{lem:rays} a contributing ray has weight \(q\geq m\), so
+\(\operatorname{rank}M\geq m-1\). The contributing vectors are linearly
+independent elements of the kernel of \(M\), whose dimension is at most
+\(f-\operatorname{rank}M\leq k-m+1\).
+
+Let \(m\leq2\). The set \(G\) has at most as many elements as the
+dimension of the recession cone. On the kernel of \(M\) each \(v_i\) is
+determined by \(x\), through the equation of row \(i\). So the dimension
+is at most the number of variables \(x\), \(u\) and \(w\), which is at
+most \(f\leq k\).
+\end{proof}
+
+\phantomsection\label{def:beta}Set
+\[
+ \beta_\pm=\lim_{z\to\pm1}(1\mp z)^kA(z),\qquad
+ \gamma=\lim_{z\to1}(1-z)^kC(z)>0 .
+\]
+These numbers are rational. By Theorem~\ref{thm:main}(a) every pole
+other than \(\pm1\) has order at most \(k-2\) when \(k\geq2\), and
+there is none when \(k=1\). Partial fractions give
+\begin{equation}\label{eq:asym}
+ \frac{a_n}{c_n}=\frac{\beta_++(-1)^n\beta_-}{\gamma}+O(n^{-1}),
+\end{equation}
+with equality for large \(n\) when \(d=0\). For \(J=0\) this recovers
+the parity limits of \cite{vv,Schubr}.
+
+\section{The bounds are attained}\label{sec:sharp}
+
+\phantomsection\label{def:sums}For permutations \(\alpha\) and \(\beta\), the direct
+sum \(\alpha\dsm\beta\) places \(\beta\) after and above \(\alpha\), and
+the skew sum \(\alpha\ssm\beta\) places \(\beta\) after and below
+\(\alpha\). We use the same symbols for the sets of all such sums.
+\phantomsection\label{def:incdec}Let \(\inc\) and \(\dec\) be the classes of
+increasing and of decreasing permutations, the empty one included, let
+\(\iota_a\) be the increasing permutation of length \(a\), and put
+\phantomsection\label{def:ZY}
+\[
+ Z_t=\underbrace{\inc\ssm\dots\ssm\inc}_{t},\qquad
+ Y_r=\underbrace{\dec\dsm\dots\dsm\dec}_{r},
+\]
+with \(Z_0\) consisting of the empty permutation. These are classes.
+
+We start with the roots of unity \(1\) and \(-1\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b) for \(m\leq2\)]
+\phantomsection\label{def:EJ}Let \(d\geq0\), \(k=d+1\), and let \(\mathcal E_J\) be
+the union of the sets \(\iota_a\dsm Y_k\) over \(0\leq a\leq J\). This
+is a class of degree \(d\): it contains \(Y_k\), and it has at most
+\(J+1\) times as many members of length up to \(n\). In a direct sum of
+decreasing permutations each summand of odd length has one fixed point
+and each summand of even length has none. So the number of fixed points
+of a member has the parity of its length, and \(a_n=0\) when \(n-J\) is
+odd. When \(n-J\) is even and positive, the sums
+\(\iota_J\dsm\beta_1\dsm\dots\dsm\beta_k\) in which every \(\beta_i\)
+is a decreasing permutation of even positive length are
+\(\binom{(n-J)/2-1}{k-1}\) different members with exactly \(J\) fixed
+points. Thus \(a_n\) vanishes on one parity of \(n\) and is at least a
+positive multiple of \(n^{k-1}\) on the other. By part (a) this forces
+poles of order exactly \(k\) at both \(1\) and \(-1\).
+\end{proof}
+
+For \(m\geq3\) we use skew sums. \phantomsection\label{def:rt}Let \(d\geq2\), \(k=d+1\), \(3\leq m\leq k\), and put
+\(r=m-1\geq2\) and \(t=k-m+1\geq1\). Consider the class \(Z_t\ssm Y_r\).
+Its members have \(t\) increasing and then \(r\) decreasing summands,
+\(k\) in all. Call a member \emph{full} if it can be written with all
+\(k\) summands nonempty.
+
+\begin{lemma}\label{lem:full}
+There are \(\binom{n-1}{k-1}\) full members of length \(n\), and no full
+member lies in
+\[
+ \cl'=(Z_{t-1}\ssm Y_r)\cup(Z_t\ssm Y_{r-1}).
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(\pi=\alpha_1\ssm\dots\ssm\alpha_t\ssm
+(\beta_1\dsm\dots\dsm\beta_r)\) with all summands nonempty, and let
+\(\beta\) be the bracketed permutation. An increasing permutation is
+not a nontrivial skew sum, and neither is the nontrivial direct sum
+\(\beta\). So the skew components of \(\pi\) are
+\(\alpha_1,\dots,\alpha_t,\beta\). The direct components of \(\beta\)
+are \(\beta_1,\dots,\beta_r\), because a decreasing permutation is not
+a nontrivial direct sum. Hence \(\pi\) determines the lengths of all
+\(k\) summands, which gives the count.
+
+Let \(\pi'\in\cl'\), written with decreasing summands
+\(\beta'_1,\beta'_2,\dots\). If two or more of them are nonempty, their
+direct sum is the last skew component of \(\pi'\). For \(\pi'=\pi\) it
+would have \(r\) direct components, so \(\pi'\) would have to lie in
+\(Z_{t-1}\ssm Y_r\), which allows at most \(t\) skew components. If
+exactly one is nonempty, the last skew component of \(\pi'\) is a
+point, while \(\beta\) has at least two entries. If none is nonempty,
+\(\pi'\) has at most \(t\) skew components.
+\end{proof}
+
+Consequently \(Z_t\ssm Y_r\) has degree exactly \(d\). Its members that
+are not full lie in \(\cl'\), a class of degree at most \(d-1\).
+Figure~\ref{fig:member} shows a full member.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.38cm,y=0.38cm]
+\draw (0.5,0.5) rectangle (10.5,10.5);
+\draw[dashed] (0.5,0.5) -- (10.5,10.5);
+\foreach \i/\v in {1/10,2/8,3/9,4/4,5/3,6/2,7/1,8/7,9/6,10/5}
+  \fill (\i,\v) circle (0.17);
+\draw (0.6,9.6) rectangle (1.4,10.4);
+\draw (1.6,7.6) rectangle (3.4,9.4);
+\draw (3.6,0.6) rectangle (7.4,4.4);
+\draw (7.6,4.6) rectangle (10.4,7.4);
+\draw (4,4) circle (0.34);
+\end{tikzpicture}
+\caption{The member of \(Z_2\ssm Y_2\) with block lengths
+\(1,2,4,3\). The total length of the increasing blocks is \(L=3\). The
+first decreasing block has length \(L+1\) and contains the only fixed
+point, marked by a circle. The second has length below \(L+1\) and
+contains none.}
+\label{fig:member}
+\end{figure}
+
+The roots of unity come from the decreasing blocks. In a full member every
+decreasing block has the same value of \(\Delta_i\), namely minus the
+total length \(L\) of the increasing blocks. If \(s\) given decreasing
+blocks are hit, each of their lengths is \(L+1\) plus an even number, so
+a unit of \(L\) adds \(s+1\) to the length of the permutation. This
+gives a factor \((1-z^{s+1})^{-t}\), and \(s+1\) reaches \(m=r+1\) when
+all \(r\) decreasing blocks are hit.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b) for \(m\geq3\)]
+\phantomsection\label{def:F}Let \(F_j(z)\) be the generating function of the full
+members of \(Z_t\ssm Y_r\) with exactly \(j\) fixed points. A block of
+increasing type forms an inversion with every other block of increasing
+type and with every decreasing block. So if it is hit, no other block
+is hit. It is hit exactly when the total length before it equals the
+\phantomsection\label{def:mu}total length after it. If there are \(\mu\) blocks before it and
+\(\nu\geq r\) after it, this event for a block of length \(l\) has
+series
+\[
+ z^{l}\sum_{s\geq1}\binom{s-1}{\mu-1}\binom{s-1}{\nu-1}z^{2s}
+\]
+when \(\mu\geq1\), and is impossible when \(\mu=0\). The coefficient is
+a polynomial in \(s\), so this series, also after summing over
+\(l\geq1\), has poles only at \(\pm1\).
+
+\phantomsection\label{def:L}Let \(L\) be the total length of the increasing blocks.
+Each decreasing block has \(\Delta_i=-L\), so by \eqref{eq:hit} it is
+hit exactly when its length is \(L+1+2u_i\). \phantomsection\label{def:G}The series of
+the full fillings in which \(s\) given decreasing blocks are hit is
+therefore
+\[
+ G_s(z)=\Bigl(\frac{z}{1-z^2}\Bigr)^{s}
+        \Bigl(\frac{z}{1-z}\Bigr)^{r-s}
+        \Bigl(\frac{z^{s+1}}{1-z^{s+1}}\Bigr)^{t},
+\]
+since each unit of \(L\) is counted \(s+1\) times. By inclusion and
+exclusion, for \(0\leq j\leq r\),
+\[
+ F_j(z)=\binom rj\sum_{i=0}^{r-j}(-1)^i\binom{r-j}{i}G_{j+i}(z)+H_j(z),
+\]
+where \(H_j\) collects the terms with a hit increasing block and has
+poles only at \(\pm1\). For \(j>r\) one has \(F_j=H_j\). Let \(\zeta\)
+be a primitive \(m\)th root of unity, \(m=r+1\geq3\). Among
+\(G_0,\dots,G_r\) only \(G_r\) has a pole at \(\zeta\), and its order is
+\(t\). Hence \(F_j\) has a pole of order exactly \(t=d+2-m\) at
+\(\zeta\) when \(0\leq j\leq r\).
+
+Suppose \(J\leq r\). By Lemma~\ref{lem:full} the members of
+\(Z_t\ssm Y_r\) that are not full are exactly the members of \(\cl'\).
+By part (a), applied to \(\cl'\), their series has a pole of order at
+most \(t-1\) at \(\zeta\). So \(A\) has a pole of order \(t\) there.
+
+\phantomsection\label{def:U}Suppose \(J>r\). Put \(c=J-r\) and let \(\mathcal U\) be the union of
+the sets \(\iota_a\dsm(Z_t\ssm Y_r)\) over \(0\leq a\leq c\). This is a
+class. A full member \(\pi\) has a first entry larger than \(1\) and is
+not a direct sum, so \(a\) and \(\pi\) can be read from
+\(\iota_a\dsm\pi\). The other members of \(\mathcal U\) lie in the class
+\(\mathcal U'=\bigcup_{a\leq c}\iota_a\dsm\cl'\), of degree at most
+\(d-1\), and \(\mathcal U'\) contains no \(\iota_a\dsm\pi\) with \(\pi\)
+full: by Lemma~\ref{lem:full} and the closure of \(\cl'\) under
+deletion. Hence \(\mathcal U\) has degree \(d\), and \(\iota_a\dsm\pi\)
+has \(a\) more fixed points than \(\pi\). The series of the members of
+\(\mathcal U\) with exactly \(J\) fixed points is
+\[
+ \sum_{a=0}^{c}z^aF_{J-a}(z)
+\]
+plus the series of \(\mathcal U'\). Here \(J-a\geq r\), with equality
+only for \(a=c\), so only the term \(z^cF_r\) has a pole of order \(t\)
+at \(\zeta\). The rest has order at most \(t-1\) there, by part (a)
+applied to \(\mathcal U'\). This proves part (b) for \(m\geq3\).
+\end{proof}
+
+The periods now follow.
+
+\begin{proof}[Proof of Corollary~\ref{cor:period}]
+A sequence that eventually agrees with a quasi-polynomial of period
+\(p\) has a rational generating function whose poles are \(p\)th roots
+of unity, and conversely. By Theorem~\ref{thm:main}(a) every pole of
+\(A\) is an \(m\)th root of unity with \(m\leq\max(2,d+1)\), so the
+minimal period divides \(\lcm(1,\dots,\max(2,d+1))\). By
+Theorem~\ref{thm:main}(b), for each such \(m\) some class of degree
+\(d\) has a pole at a primitive \(m\)th root of unity, and then \(m\)
+divides its minimal period.
+\end{proof}
+
+Figure~\ref{fig:orders} shows the bounds for one degree.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.8cm,y=0.42cm]
+\draw (0.4,0) -- (8.6,0);
+\draw (0.4,0) -- (0.4,7.6);
+\foreach \m/\h in {1/7,2/7,3/5,4/4,5/3,6/2,7/1} {
+  \draw[fill=blue!25] (\m-0.3,0) rectangle (\m+0.3,\h);
+  \node[above] at (\m,\h) {\(\h\)};
+}
+\node[above] at (8,0) {\(0\)};
+\foreach \m in {1,...,8} \node[below] at (\m,0) {\(\m\)};
+\node[below] at (4.5,-1.1) {order \(m\) of the root of unity};
+\end{tikzpicture}
+\caption{The largest order of a pole at a primitive \(m\)th root of
+unity in degree \(d=6\). It drops from \(d+1\) at \(\pm1\) to \(d-1\) at
+the cube roots and then by one at each step, so no period divisible by
+\(p\geq3\) occurs below degree \(p-1\).}
+\label{fig:orders}
+\end{figure}
+
+\section{An example in degree two}\label{sec:example}
+
+\phantomsection\label{def:ex}Let \(\cl=Z_1\ssm Y_2\), so that \(d=2\), and count
+derangements (\(J=0\)). The single increasing block comes first, so in a
+full member it is never hit. By the formulas of Section~\ref{sec:sharp}
+the full members contribute \(G_0-2G_1+G_2\) with \(t=1\) and \(r=2\).
+The other members are those of \(Y_2\) and of \(\inc\ssm\dec\), which
+have only the decreasing permutation in common when \(n\geq3\). Adding
+the three parts gives
+\[
+\begin{aligned}
+ A(z)={}&1+\Bigl(\frac{z}{1-z}\Bigr)^{2}\frac{z}{1-z}
+ -\frac{2z}{1-z^2}\,\frac{z}{1-z}\,\frac{z^2}{1-z^2}
+ +\Bigl(\frac{z}{1-z^2}\Bigr)^{2}\frac{z^3}{1-z^3}\\
+ &+\Bigl(\frac{z}{1-z}\Bigr)^{2}-\frac{z^3}{(1-z)(1+z)^2}.
+\end{aligned}
+\]
+\phantomsection\label{def:e}Expanding in partial fractions, one finds for \(n\geq1\)
+\[
+ a_n=\frac{7n^2}{24}+\frac{(1+(-1)^n)\,n}{8}-e_n ,
+\]
+where \(e_n\) depends only on \(n\) modulo \(6\) and takes the values
+\(1,\tfrac7{24},\tfrac23,\tfrac58,\tfrac23,\tfrac7{24}\) on the
+residues \(0,1,\dots,5\). The minimal period is \(6=\lcm(1,2,3)\). Here
+\(c_n=\binom{n+1}{2}\) for \(n\geq3\), so the proportion of derangements
+tends to \(7/12\) along both parities (Figure~\ref{fig:example}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.19cm,y=13cm]
+\draw (2,0.3) -- (47,0.3);
+\draw (2,0.3) -- (2,0.63);
+\foreach \n in {10,20,30,40} \draw (\n,0.3) -- ++(0,-0.008) node[below] {\(\n\)};
+\foreach \y in {0.4,0.5,0.6} \draw (2,\y) -- ++(-0.6,0) node[left] {\(\y\)};
+\draw[dashed] (2,0.58333) -- (47,0.58333) node[right] {\(7/12\)};
+\foreach \n/\v in {%
+3/0.3333,4/0.5000,5/0.4667,6/0.5238,7/0.5000,8/0.5556,%
+9/0.5111,10/0.5636,11/0.5303,12/0.5641,13/0.5385,14/0.5714,%
+15/0.5417,16/0.5735,17/0.5490,18/0.5731,19/0.5526,20/0.5762,%
+21/0.5541,22/0.5771,23/0.5580,24/0.5767,25/0.5600,26/0.5783,%
+27/0.5608,28/0.5788,29/0.5632,30/0.5785,31/0.5645,32/0.5795,%
+33/0.5651,34/0.5798,35/0.5667,36/0.5796,37/0.5676,38/0.5803,%
+39/0.5679,40/0.5805,41/0.5691,42/0.5803,43/0.5698,44/0.5808,%
+45/0.5700}
+  \fill (\n,\v) circle (1.3pt);
+\node[below] at (24,0.265) {\(n\)};
+\end{tikzpicture}
+\caption{The proportion \(a_n/c_n\) for the class \(Z_1\ssm Y_2\),
+\(3\leq n\leq45\), computed by listing all members. It approaches
+\(7/12\) at the rate \(1/n\), with even lengths above odd ones.}
+\label{fig:example}
+\end{figure}
+
+\section{The limits in a fixed degree}\label{sec:range}
+
+This section proves Theorem~\ref{thm:range}: in each positive degree,
+every rational number in \([0,1]\) is the limit for some class.
+
+\begin{proof}[Proof of Theorem~\ref{thm:range}]
+By the asymptotic formula \eqref{eq:asym} for \(a_n/c_n\), whose
+constants are rational, a limit is rational. \phantomsection\label{def:XR}Let
+\(\dec_{\leq p}\) be the class of decreasing permutations of length at
+most \(p\), and for integers \(0\leq p<q\) put
+\[
+ X_p=\inc\ssm\dec_{\leq p},\qquad
+ R(p,q)=X_p\cup(\inc\dsm\dec_{\leq q-p}).
+\]
+The classes \(X_p\) are those of Zhang and Ma, and \(R(p,q)\) is the
+class with which Schubr obtains the limit \(p/q\) among bounded classes
+\cite[proof of Theorem 1.4]{Schubr}. We recall the count, since the
+constructions in higher degrees start from it.
+For large \(n\) the class \(X_p\) has \(p+1\) members of length \(n\),
+namely the identity and \(p\) derangements. The class
+\(\inc\dsm\dec_{\leq q-p}\) has \(q-p\) members of length \(n\), all
+with a fixed point, the identity among them. The identity is the only
+common member. So \(R(p,q)\) has \(q\) members of length \(n\), of which
+\(p\) are derangements.
+
+The limit \(1\) is attained by \(Z_{d+1}\). A member of length \(n\)
+with two or more nonempty summands has a fixed point in a given summand
+only if the lengths before and after it are equal, which is a second
+linear condition on the \(d+1\) lengths. So all but \(O(n^{d-1})\) of
+the \(n^d/d!+O(n^{d-1})\) members are derangements.
+
+Let \(d\geq2\) and consider \(R(p,q)\dsm Z_d\). A member of \(Z_d\)
+\phantomsection\label{def:rho}which is not increasing is direct-indecomposable. So in \(\rho\dsm\xi\)
+with \(\xi\) of this kind the factor \(\xi\) is the last direct component
+and the pair is determined. The sums with \(\xi\) increasing number
+\(O(n)\) in length \(n\). Among the members
+of \(Z_d\) of length \(j\), of which there are
+\(j^{d-1}/(d-1)!+O(j^{d-2})\), all but \(O(j^{d-2})\) are derangements,
+by the argument of the last paragraph. A direct sum is a derangement
+exactly when both summands are. Summing over the split of \(n\) shows
+that \(R(p,q)\dsm Z_d\) has \(qn^d/d!+O(n^{d-1})\) members of length
+\(n\), of which \(pn^d/d!+O(n^{d-1})\) are derangements.
+
+\phantomsection\label{def:N}Let \(d=1\), put \(N=q(q-1)+1\) and consider
+\(R(pq,N)\dsm X_q\). This is allowed since \(pq<N\). A member \(\xi\) of
+\(X_q\) that is not increasing is direct-indecomposable, so it is the
+last direct component of \(\rho\dsm\xi\) and the pair is determined. Every member of
+\(R(pq,N)\) that is not increasing ends in a direct component of length
+at least two, so for increasing \(\xi\) and \(\rho\) not increasing the
+pair is determined as well. All pairs of increasing permutations give
+the identity. For large lengths of both factors there are
+\(Nq\) pairs with \(\xi\) not increasing and \(N-1\) pairs with \(\xi\)
+increasing and \(\rho\) not. The splits of \(n\) with a short factor
+contribute \(O(1)\). Hence the number of members of length \(n\) is
+\[
+ (Nq+N-1)\,n+O(1)=q^3n+O(1).
+\]
+The derangements are the sums of two derangements, and there are
+\(pq\cdot q\) such pairs for each split with both factors long. So the
+number of derangements is \(pq^2n+O(1)\), and the proportion tends to
+\(p/q\). All the classes used are polynomial, by the remark after
+Lemma~\ref{lem:boxes}, and have degree \(d\). Figure~\ref{fig:range}
+shows the degree-one class for \(p/q=1/2\).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.19cm,y=7cm]
+\draw (2,0.15) -- (42,0.15);
+\draw (2,0.15) -- (2,0.56);
+\foreach \n in {10,20,30,40} \draw (\n,0.15) -- ++(0,-0.014) node[below] {\(\n\)};
+\foreach \y in {0.2,0.3,0.4,0.5} \draw (2,\y) -- ++(-0.6,0) node[left] {\(\y\)};
+\draw[dashed] (2,0.5) -- (42,0.5) node[right] {\(p/q=1/2\)};
+\foreach \n/\v in {%
+3/0.2000,4/0.3000,5/0.2353,6/0.2800,7/0.3030,8/0.3415,%
+9/0.3673,10/0.3860,11/0.4000,12/0.4110,13/0.4198,14/0.4270,%
+15/0.4330,16/0.4381,17/0.4425,18/0.4463,19/0.4496,20/0.4526,%
+21/0.4552,22/0.4575,23/0.4596,24/0.4615,25/0.4633,26/0.4649,%
+27/0.4663,28/0.4677,29/0.4689,30/0.4700,31/0.4711,32/0.4721,%
+33/0.4730,34/0.4739,35/0.4747,36/0.4755,37/0.4762,38/0.4769,%
+39/0.4775,40/0.4781}
+  \fill (\n,\v) circle (1.3pt);
+\node[below] at (22,0.085) {\(n\)};
+\end{tikzpicture}
+\caption{The degree-one construction for \(p/q=1/2\): the class
+\(R(2,3)\dsm X_2\), which has \(8n+O(1)\) members of length \(n\), of
+which \(4n+O(1)\) are derangements. The computed proportions approach
+\(1/2\).}
+\label{fig:range}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+We end with three questions that the method above leaves open.
+
+\subsection*{Pairs of limits in a fixed degree}
+\phantomsection\label{def:eo}In general a polynomial class has two limits of the
+derangement proportion, \(e\) along even lengths and \(o\) along odd
+lengths. Over all degrees together the pairs that occur are \((0,0)\)
+and the rational pairs in \([0,1]^2\) with \(e>0\) \cite{vv}. Which pairs
+occur in degree \(d\)? In particular, is \(o/e\) bounded in terms of
+\(d\)? The classes in \cite{vv} with large \(o/e\) have large degree.
+An answer needs inequalities between the constants \(\beta_+\) and
+\(\beta_-\) of \eqref{eq:asym}. Lemma~\ref{lem:rays} limits which roots
+of unity can occur, but Lemma~\ref{lem:cone} says nothing about the
+numerators \(p\), and the constants \(\beta_\pm\) depend on them.
+
+\subsection*{Cycles of length two}
+Count the members with exactly \(J\) cycles of length two. What orders
+can the poles of this series have in degree \(d\)? The two entries of
+such a cycle form an inversion, and the blocks holding these cycles need
+not form an increasing sequence. So Lemma~\ref{lem:interval} is not
+available, and neither is the total unimodularity behind
+Lemma~\ref{lem:rays}.
+
+\subsection*{Several numbers of fixed points at once}
+For each \(J\) the ratio \(a_n/c_n\) has a limit along even and along
+odd lengths, by \eqref{eq:asym}. Which sequences of such pairs, indexed
+by \(J=0,1,2,\dots\), arise from a class of degree \(d\)? The
+inclusion--exclusion \eqref{eq:incexc} is carried out separately for each
+\(J\), and it gives no relation between the constants \(\beta_\pm\)
+obtained for two different values of \(J\).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. The project also acknowledges computational resources provided in part by Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration.
+
+\section*{Code and data availability}
+The proofs do not depend on computer calculations, and no data sets were used. The Python programs \texttt{check.py}, \texttt{check2.py}, \texttt{check3.py}, \texttt{check4.py}, \texttt{check5.py} and \texttt{figdata.py} accompany the paper at \url{https://github.com/yspennstate/vatter-q43}. They use only the standard library and integer arithmetic. They test by enumeration, on small cases, the orders of the poles in Sections~\ref{sec:upper} and~\ref{sec:sharp}, the constructions of Section~\ref{sec:range} and the fixed-point condition of Section~\ref{sec:blocks}. The last one checks the example of Section~\ref{sec:example} and computes the points of Figures~\ref{fig:example} and~\ref{fig:range}. Math Brain, a shared memory in which claims and proofs are recorded and looked up, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{\large Declaration of generative AI use}
+Three AI agents worked on this paper in turn. An OpenAI Codex agent using GPT-6.3 Astra proposed the block argument, wrote first proofs of the bound on the pole orders, of its sharpness for derangements and of the constructions of Section~\ref{sec:range}, drafted a first text and wrote programs for finite tests. An agent run in Google's Antigravity environment examined those proofs, tested them by enumeration on small cases and searched for earlier work. The paper was then prepared from this result, which was recorded in Math Brain, at the request of the author. Claude (Claude Sonnet 5.6, Anthropic) derived the steps of the proofs again, extended the statements to permutations with exactly \(J\) fixed points, added the example of Section~\ref{sec:example}, wrote the programs that accompany the paper and ran them, drew the figures, searched the literature and wrote the present text. Claude compared the statement of \cite[Theorem 1.3]{HV}, on which Lemma~\ref{lem:boxes} rests, with the version cited. The programs work in integer arithmetic; their tests cover finitely many small cases and are not part of any proof. No formal proof assistant was used. The author takes full responsibility for the content.
+
+\section*{Acknowledgments}
+This research forms part of the Math Brain program~\cite{MathBrainPaper,MathBrainRepo}, on which the AI agents OpenAI Codex and Claude (Anthropic) work. The project uses the Brain framework~\cite{BrainFramework} to connect mathematical arguments, tests and independent reviews. The Math Brain research atlas is available at \url{https://yspennstate.github.io/math-brain/}.
+
+\begin{thebibliography}{99}
+\bibitem{He}
+Z.~He,
+Finite equality tests for derangements and desarrangements in
+polynomial-growth permutation classes,
+10 December 2026,
+\href{https://doi.org/10.5281/zenodo.25032941}{doi:10.5281/zenodo.25032941}
+(no longer available).
+
+\bibitem{HV}
+C.~Homberger and V.~Vatter,
+On the effective and automatic enumeration of polynomial permutation
+classes,
+\emph{J. Symbolic Comput.} \textbf{76} (2016), 84--96.
+\href{https://arxiv.org/abs/1308.4946}{arXiv:1308.4946v3},
+\href{https://doi.org/10.1016/j.jsc.2015.11.019}{doi:10.1016/j.jsc.2015.11.019}.
+
+\bibitem{KK}
+T.~Kaiser and M.~Klazar,
+On growth rates of closed permutation classes,
+\emph{Electron. J. Combin.} \textbf{9} (2003), no.~2, R10.
+\href{https://doi.org/10.37236/1682}{doi:10.37236/1682}.
+
+\bibitem{Schubr}
+S.~Schubr,
+Derangement proportions in permutation classes: convergence, limit
+zero, and the attainable limits,
+Zenodo, version of 24 December 2026.
+\href{https://doi.org/10.5281/zenodo.25602251}{doi:10.5281/zenodo.25602251}.
+
+\bibitem{Vatter}
+V.~Vatter,
+An assortment of problems in permutation patterns: unimodality,
+equivalence, derangements, and sorting,
+\emph{Discrete Math. Theor. Comput. Sci.} \textbf{28} (2026), no.~1,
+Permutation Patterns 2025, paper 10.
+\href{https://arxiv.org/abs/2602.16355v4}{arXiv:2602.16355v4},
+\href{https://doi.org/10.46298/dmtcs.17543}{doi:10.46298/dmtcs.17543}.
+
+\bibitem{vv}
+vv12x,
+Derangements in polynomial permutation classes: exact enumeration and
+complete parity spectrum,
+note in the repository \texttt{FlareZ123/sniper}, 1 December 2026.
+\url{https://github.com/FlareZ123/sniper/blob/d430ac38c0a576b3f3308b701fb1ac5a66d39719/problems/derangement-limit-spectrum/im-results/polynomial-parity-spectrum-agent8.md}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: Shared, Auditable Memory for Multi-Agent Mathematical Research}, Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.24156239}{doi:10.5281/zenodo.24156239}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\begingroup\normalsize\renewcommand{\arraystretch}{1.33}\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.53\linewidth}cc@{}}
+\toprule Symbol & Meaning & Section & Page\\ \midrule \endfirsthead
+\toprule Symbol & Meaning & Section & Page\\ \midrule \endhead
+\midrule \endfoot
+\bottomrule \endlastfoot
+\(\cl\) & Permutation class & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:class]{\pageref*{def:class}}}\\[4pt]
+\(n,\ \cl_n,\ c_n\) & Length, members of the class of that length, and their number & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:cn]{\pageref*{def:cn}}}\\[4pt]
+\(B,\ p\) & In the result of \cite{vv}: bound on the number of monotone blocks, and order of a root of unity & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:B]{\pageref*{def:B}}}\\[4pt]
+\(J\) & Prescribed number of fixed points & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:an]{\pageref*{def:an}}}\\[4pt]
+\(a_n\) & Number of members of length \(n\) with exactly \(J\) fixed points & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:an]{\pageref*{def:an}}}\\[4pt]
+\(z,\ A(z),\ C(z)\) & Variable, and generating functions of \(a_n\) and \(c_n\) & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:series]{\pageref*{def:series}}}\\[4pt]
+\(d,\ k\) & Degree of the class and the number \(d+1\) & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:degree]{\pageref*{def:degree}}}\\[4pt]
+\(\mathbb Q,\ \lcm\) & Rational numbers and least common multiple & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:std]{\pageref*{def:std}}}\\[4pt]
+\(\sigma,\ g,\ l_i\) & Permutation being inflated, its size, length of block \(i\) & \mbox{\hyperref[sec:blocks]{\ref*{sec:blocks}}} & \mbox{\hyperref[def:inflation]{\pageref*{def:inflation}}}\\[4pt]
+\(i,\ j,\ s\) & Indices of blocks, and positions inside a block & \mbox{\hyperref[sec:blocks]{\ref*{sec:blocks}}} & \mbox{\hyperref[def:inflation]{\pageref*{def:inflation}}}\\[4pt]
+\(f,\ T\) & Number of free lengths of a piece, and the threshold used to split pieces & \mbox{\hyperref[sec:blocks]{\ref*{sec:blocks}}} & \mbox{\hyperref[lem:boxes]{\pageref*{lem:boxes}}}\\[4pt]
+\(P_i,\ V_i\) & Total lengths before, and below, block \(i\) & \mbox{\hyperref[sec:blocks]{\ref*{sec:blocks}}} & \mbox{\hyperref[def:PV]{\pageref*{def:PV}}}\\[4pt]
+\(\Delta_i\) & Difference \(V_i-P_i\) of the two totals & \mbox{\hyperref[sec:blocks]{\ref*{sec:blocks}}} & \mbox{\hyperref[def:Delta]{\pageref*{def:Delta}}}\\[4pt]
+\(u_i\) & Excess of a decreasing block over \(1+|\Delta_i|\), halved & \mbox{\hyperref[sec:blocks]{\ref*{sec:blocks}}} & \mbox{\hyperref[def:u]{\pageref*{def:u}}}\\[4pt]
+\(F,\ S,\ \lambda_i,\ N(S)\) & Hit blocks, a set containing them, prescribed lengths, number of fillings hitting all of \(S\) & \mbox{\hyperref[sec:blocks]{\ref*{sec:blocks}}} & \mbox{\hyperref[def:S]{\pageref*{def:S}}}\\[4pt]
+\(x_j,\ v_i,\ w_i,\) \(x,\ v,\ u,\ w\) & Variables for the block lengths, and the vectors they form & \mbox{\hyperref[sec:upper]{\ref*{sec:upper}}} & \mbox{\hyperref[def:vars]{\pageref*{def:vars}}}\\[4pt]
+\(y,\ M,\ K\) & The vector \((x,v)\), matrix of the equations, and the cone \(\{y\geq0:My=0\}\) & \mbox{\hyperref[sec:upper]{\ref*{sec:upper}}} & \mbox{\hyperref[def:M]{\pageref*{def:M}}}\\[4pt]
+\(\operatorname{rank},\ O\) & Rank of a matrix, and bound up to a constant factor & \mbox{\hyperref[sec:upper]{\ref*{sec:upper}}} & \mbox{\hyperref[lem:rays]{\pageref*{lem:rays}}}\\[4pt]
+\(q\) & Number of coordinates of an extreme ray equal to \(1\) & \mbox{\hyperref[sec:upper]{\ref*{sec:upper}}} & \mbox{\hyperref[lem:rays]{\pageref*{lem:rays}}}\\[4pt]
+\(Q,\ h,\ G\) & Polyhedron, linear weight on it, and a set of generators of a cone & \mbox{\hyperref[sec:upper]{\ref*{sec:upper}}} & \mbox{\hyperref[lem:cone]{\pageref*{lem:cone}}}\\[4pt]
+\(\tau,\ g_i,\ n_i,\ \theta_i,\ p\) & Extra coordinate, generators of a simplicial cone, coefficients, and a lattice point (in the statement, a numerator polynomial) & \mbox{\hyperref[sec:upper]{\ref*{sec:upper}}} & \mbox{\hyperref[lem:cone]{\pageref*{lem:cone}}}\\[4pt]
+\(m,\ \zeta\) & Order, and a primitive root of unity of that order & \mbox{\hyperref[sec:upper]{\ref*{sec:upper}}} & \mbox{\hyperref[def:zeta]{\pageref*{def:zeta}}}\\[4pt]
+\(\beta_\pm,\ \gamma\) & Leading constants of \(A\) at \(\pm1\) and of \(C\) at \(1\) & \mbox{\hyperref[sec:upper]{\ref*{sec:upper}}} & \mbox{\hyperref[def:beta]{\pageref*{def:beta}}}\\[4pt]
+\(\alpha,\ \beta,\ \pi,\ \pi'\) & Permutations: the summands of a sum, and the members under study & \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}} & \mbox{\hyperref[def:sums]{\pageref*{def:sums}}}\\[4pt]
+\(\dsm,\ \ssm\) & Direct sum and skew sum & \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}} & \mbox{\hyperref[def:sums]{\pageref*{def:sums}}}\\[4pt]
+\(\inc,\ \dec,\ \iota_a,\ a\) & Increasing and decreasing classes, increasing permutation of length \(a\) & \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}} & \mbox{\hyperref[def:incdec]{\pageref*{def:incdec}}}\\[4pt]
+\(Z_t,\ Y_r\) & Skew sums of \(t\) increasing, direct sums of \(r\) decreasing permutations & \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}} & \mbox{\hyperref[def:ZY]{\pageref*{def:ZY}}}\\[4pt]
+\(\mathcal E_J\) & Union of \(\iota_a\dsm Y_k\) over \(a\leq J\) & \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}} & \mbox{\hyperref[def:EJ]{\pageref*{def:EJ}}}\\[4pt]
+\(r,\ t\) & The numbers \(m-1\) and \(k-m+1\) & \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}} & \mbox{\hyperref[def:rt]{\pageref*{def:rt}}}\\[4pt]
+\(\cl'\) & Class containing the members that are not full & \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}} & \mbox{\hyperref[lem:full]{\pageref*{lem:full}}}\\[4pt]
+\(F_j(z)\) & Series of the full members with \(j\) fixed points & \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}} & \mbox{\hyperref[def:F]{\pageref*{def:F}}}\\[4pt]
+\(\mu,\ \nu,\ l\) & Numbers of blocks before and after a block, and its length & \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}} & \mbox{\hyperref[def:mu]{\pageref*{def:mu}}}\\[4pt]
+\(L\) & Total length of the increasing blocks & \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}} & \mbox{\hyperref[def:L]{\pageref*{def:L}}}\\[4pt]
+\(G_s(z),\ H_j(z)\) & Series with \(s\) given decreasing blocks hit, and the terms with a hit increasing block & \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}} & \mbox{\hyperref[def:G]{\pageref*{def:G}}}\\[4pt]
+\(c,\ \mathcal U,\ \mathcal U'\) & The number \(J-r\), and the classes used when \(J>r\) & \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}} & \mbox{\hyperref[def:U]{\pageref*{def:U}}}\\[4pt]
+\(Z_1\ssm Y_2\) & The class of the degree-two example & \mbox{\hyperref[sec:example]{\ref*{sec:example}}} & \mbox{\hyperref[def:ex]{\pageref*{def:ex}}}\\[4pt]
+\(e_n\) & Periodic term of the example & \mbox{\hyperref[sec:example]{\ref*{sec:example}}} & \mbox{\hyperref[def:e]{\pageref*{def:e}}}\\[4pt]
+\(\dec_{\leq p},\ X_p,\ R(p,q)\) & Classes used to realize the limit \(p/q\), with \(0\leq p<q\) & \mbox{\hyperref[sec:range]{\ref*{sec:range}}} & \mbox{\hyperref[def:XR]{\pageref*{def:XR}}}\\[4pt]
+\(\rho,\ \xi\) & The two summands of a direct sum in the constructions & \mbox{\hyperref[sec:range]{\ref*{sec:range}}} & \mbox{\hyperref[def:rho]{\pageref*{def:rho}}}\\[4pt]
+\(N\) & The number \(q(q-1)+1\) & \mbox{\hyperref[sec:range]{\ref*{sec:range}}} & \mbox{\hyperref[def:N]{\pageref*{def:N}}}\\[4pt]
+\(e,\ o\) & Limits of the derangement proportion along even and odd lengths & \mbox{\hyperref[sec:open]{\ref*{sec:open}}} & \mbox{\hyperref[def:eo]{\pageref*{def:eo}}}\\[4pt]
+\end{longtable}\endgroup
+\end{document}
